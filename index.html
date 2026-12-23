@@ -14,7 +14,7 @@ body{margin:0;background:radial-gradient(circle at 15% 10%,#fff 0,#ffeef5 38%,#f
 .heart{position:absolute;bottom:-10vh;animation:floatUp linear infinite;color:#e47ba2;text-shadow:0 2px 10px #fff}
 @keyframes floatUp{to{transform:translateY(-120vh) rotate(25deg);opacity:0}}
 .deck{height:100dvh;display:flex;align-items:center;justify-content:center;padding:22px}
-.slide{display:none;position:relative;width:min(1100px,96vw);height:min(700px,92dvh);padding:clamp(22px,4vw,54px);border:1px solid #f2c5d6;border-radius:30px;background:rgba(255,250,252,.91);box-shadow:0 22px 70px #b96d8c30;overflow:hidden;animation:appear .65s ease both}
+.slide{display:none;position:relative;width:min(1100px,96vw);height:min(700px,92dvh);padding:clamp(22px,4vw,54px);padding-bottom:84px;border:1px solid #f2c5d6;border-radius:30px;background:rgba(255,250,252,.91);box-shadow:0 22px 70px #b96d8c30;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#e8b4c8 transparent;animation:appear .65s ease both}
 .slide.active{display:flex;flex-direction:column;justify-content:center}
 @keyframes appear{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
 .slide:before,.slide:after{content:"✿";position:absolute;color:#eaa5bf;font-size:clamp(30px,5vw,62px);opacity:.55}
@@ -112,6 +112,8 @@ body { overflow:hidden; }
 
 button{min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.controls{z-index:50}
 
+/* Ensure long slide copy remains readable on desktop and mobile. */
+.slide { overflow-x:hidden !important; overflow-y:auto !important; padding-bottom:88px; scrollbar-width:thin; scrollbar-color:#e8b4c8 transparent; }
 /* Original-photo presentation: preserve full framing and avoid pixelated zoom crops. */
 .portrait,.pair img { object-fit:contain !important; object-position:center center !important; background:#fff; }
 .portrait { height:clamp(220px,42vh,430px); }
