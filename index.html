@@ -195,6 +195,7 @@ button{min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:tra
 <div class="ornament">🌸 💗 🌸</div>
 </section>
 </main>
+<audio id="bgMusic" src="assets/romantic-song.mp3" preload="metadata" loop></audio>
 <div class="controls">
 <button class="secondary" id="prev">← Back</button><span id="count">1 / 10</span><button id="next">Next →</button>
 <button class="secondary" id="music">♫ Play music</button>
@@ -254,32 +255,25 @@ for(let i=0;i<12;i++){
   emojiLayer.appendChild(el);
 }
 
-/* Original soft romantic melody, generated locally in the browser. */
-let ctx=null, timer=null, noteIndex=0, playing=false;
-const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5,880,783.99,659.25,587.33];
-function tone(freq,dur,when,volume=.055){
-  const osc=ctx.createOscillator(),gain=ctx.createGain();
-  osc.type='sine'; osc.frequency.value=freq;
-  gain.gain.setValueAtTime(.0001,when);
-  gain.gain.exponentialRampToValueAtTime(volume,when+.12);
-  gain.gain.exponentialRampToValueAtTime(.0001,when+dur);
-  osc.connect(gain); gain.connect(ctx.destination);
-  osc.start(when); osc.stop(when+dur+.03);
-}
-function tick(){
-  if(!playing)return;
-  const now=ctx.currentTime, f=melody[noteIndex%melody.length];
-  tone(f,.78,now,.045);
-  if(noteIndex%4===0) tone(f/2,1.25,now,.025);
-  noteIndex++; timer=setTimeout(tick,560);
-}
-document.getElementById('music').onclick=async()=>{
-  if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();
-  if(ctx.state==='suspended')await ctx.resume();
-  playing=!playing;
-  document.getElementById('music').textContent=playing?'Ⅱ Pause music':'♫ Play music';
-  if(playing)tick(); else clearTimeout(timer);
+/* User-selected romantic MP3. Mobile browsers require a tap on Play music. */
+const bgMusic=document.getElementById('bgMusic');
+const musicButton=document.getElementById('music');
+bgMusic.volume=0.75;
+musicButton.onclick=async()=>{
+  if(bgMusic.paused){
+    try{
+      await bgMusic.play();
+      musicButton.textContent='Ⅱ Pause music';
+    }catch(err){
+      musicButton.textContent='♫ Tap to play music';
+      console.warn('Audio playback was blocked or unavailable:',err);
+    }
+  }else{
+    bgMusic.pause();
+    musicButton.textContent='♫ Play music';
+  }
 };
+bgMusic.addEventListener('ended',()=>{musicButton.textContent='♫ Play music';});
 
 </script>
 </body></html>
